@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Domine", Georgia, serif;
+  --font-headline: "Domine", Georgia, serif;
+  --font-title: "Outfit", system-ui, sans-serif;
+  --font-body: "Outfit", system-ui, sans-serif;
+  --font-label: "Outfit", system-ui, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-light-primary: #14422D;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #2D5A43;
+  --color-light-on-primary-container: #9FCFB2;
+  --color-light-secondary: #8E4D2A;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FEAA7F;
+  --color-light-on-secondary-container: #783D1A;
+  --color-light-error: #BA1A1A;
+  --color-light-background: #FAF9F5;
+  --color-light-surface: #FAF9F5;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F5F4F0;
+  --color-light-surface-container: #EFEEEA;
+  --color-light-surface-container-high: #E9E8E4;
+  --color-light-surface-container-highest: #E3E2DF;
+  --color-light-surface-variant: #DDE5DD;
+  --color-light-on-surface: #1B1C1A;
+  --color-light-on-surface-variant: #414943;
+  --color-light-outline: #717973;
+  --color-light-outline-variant: #C0C9C1;
+
+  --color-dark-primary: #A1D1B4;
+  --color-dark-on-primary: #063824;
+  --color-dark-primary-container: #2D5A43;
+  --color-dark-on-primary-container: #D3EEDD;
+  --color-dark-secondary: #FFB691;
+  --color-dark-on-secondary: #542101;
+  --color-dark-secondary-container: #713714;
+  --color-dark-on-secondary-container: #FFD9C6;
+  --color-dark-background: #121412;
+  --color-dark-surface: #121412;
+  --color-dark-surface-container-lowest: #161816;
+  --color-dark-surface-container-low: #1B1D1B;
+  --color-dark-surface-container: #212321;
+  --color-dark-surface-container-high: #292C29;
+  --color-dark-surface-variant: #25332A;
+  --color-dark-on-surface: #E3E2DF;
+  --color-dark-on-surface-variant: #B8C2BA;
+  --color-dark-outline: #8B938C;
+  --color-dark-outline-variant: #38413A;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: #FAF9F5;
+    color: #1B1C1A;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html.dark {
+    background-color: #121412;
+    color: #E3E2DF;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: inherit;
+    color: inherit;
+    overflow-x: hidden;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

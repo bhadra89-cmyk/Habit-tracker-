@@ -1,0 +1,258 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedOwner(userId) {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.uid == userId;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidMonthKey(monthKey) {
+      return monthKey is string
+        && monthKey.size() == 7
+        && monthKey.matches('^\\d{4}-(0[1-9]|1[0-2])$');
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'identityStatement',
+          'hardDayReminder',
+          'theme',
+          'selectedYear',
+          'seededDemo',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'identityStatement',
+          'hardDayReminder',
+          'theme',
+          'selectedYear',
+          'seededDemo',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.ownerId.size() <= 128
+        && data.identityStatement is string
+        && data.identityStatement.size() >= 1
+        && data.identityStatement.size() <= 240
+        && data.hardDayReminder is string
+        && data.hardDayReminder.size() >= 1
+        && data.hardDayReminder.size() <= 400
+        && data.theme is string
+        && data.theme in ['light', 'dark']
+        && data.selectedYear is number
+        && data.selectedYear >= 2020
+        && data.selectedYear <= 2100
+        && data.seededDemo is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidHabit(data, userId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'name',
+          'hardDayVersion',
+          'cue',
+          'category',
+          'targetPerWeek',
+          'sortOrder',
+          'archived',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'name',
+          'hardDayVersion',
+          'cue',
+          'category',
+          'targetPerWeek',
+          'sortOrder',
+          'archived',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.ownerId.size() <= 128
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 80
+        && data.hardDayVersion is string
+        && data.hardDayVersion.size() <= 100
+        && data.cue is string
+        && data.cue.size() <= 100
+        && data.category is string
+        && data.category in ['focus', 'health', 'rest', 'growth', 'mind', 'other']
+        && data.targetPerWeek is number
+        && data.targetPerWeek >= 1
+        && data.targetPerWeek <= 7
+        && data.sortOrder is number
+        && data.sortOrder >= 0
+        && data.sortOrder <= 999
+        && data.archived is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMonthLog(data, userId, monthKey) {
+      return data.keys().hasAll([
+          'ownerId',
+          'monthKey',
+          'completions',
+          'hardDays',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'monthKey',
+          'completions',
+          'hardDays',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.ownerId.size() <= 128
+        && data.monthKey is string
+        && data.monthKey == monthKey
+        && data.monthKey.size() == 7
+        && data.completions is map
+        && data.completions.size() <= 1200
+        && data.hardDays is map
+        && data.hardDays.size() <= 31
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isVerifiedOwner(userId) && isValidId(userId);
+      allow list: if false;
+      allow create: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'identityStatement',
+          'hardDayReminder',
+          'theme',
+          'selectedYear',
+          'seededDemo',
+          'updatedAt'
+        ]);
+      allow delete: if false;
+
+      match /habits/{habitId} {
+        allow get: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(habitId)
+          && existing().ownerId == request.auth.uid;
+        allow list: if isVerifiedOwner(userId)
+          && resource.data.ownerId == request.auth.uid;
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(habitId)
+          && isValidHabit(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && existsAfter(/databases/$(database)/documents/users/$(userId));
+        allow update: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(habitId)
+          && isValidHabit(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'name',
+            'hardDayVersion',
+            'cue',
+            'category',
+            'targetPerWeek',
+            'sortOrder',
+            'archived',
+            'updatedAt'
+          ]);
+        allow delete: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(habitId)
+          && existing().ownerId == request.auth.uid;
+      }
+
+      match /monthLogs/{monthKey} {
+        allow get: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidMonthKey(monthKey)
+          && existing().ownerId == request.auth.uid;
+        allow list: if isVerifiedOwner(userId)
+          && resource.data.ownerId == request.auth.uid;
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidMonthKey(monthKey)
+          && isValidMonthLog(incoming(), userId, monthKey)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && existsAfter(/databases/$(database)/documents/users/$(userId));
+        allow update: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidMonthKey(monthKey)
+          && isValidMonthLog(incoming(), userId, monthKey)
+          && incoming().ownerId == existing().ownerId
+          && incoming().monthKey == existing().monthKey
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'completions',
+            'hardDays',
+            'updatedAt'
+          ]);
+        allow delete: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidMonthKey(monthKey)
+          && existing().ownerId == request.auth.uid;
+      }
+    }
+  }
+}

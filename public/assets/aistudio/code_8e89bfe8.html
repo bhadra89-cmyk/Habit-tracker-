@@ -1,0 +1,675 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Habit Tracker — Anchor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#14422D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D5A43',
+        'light-on-primary-container': '#9FCFB2',
+        'light-secondary': '#8E4D2A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEAA7F',
+        'light-on-secondary-container': '#783D1A',
+        'light-tertiary': '#5B2D2F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#764345',
+        'light-on-tertiary-container': '#F8B3B5',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF9F5',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FAF9F5',
+        'light-surface-dim': '#DBDAD6',
+        'light-surface-bright': '#FAF9F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F4F0',
+        'light-surface-container': '#EFEEEA',
+        'light-surface-container-high': '#E9E8E4',
+        'light-surface-container-highest': '#E3E2DF',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#DDE5DD',
+        'light-on-surface-variant': '#414943',
+        'light-outline': '#717973',
+        'light-outline-variant': '#C0C9C1',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F1ED',
+        'light-inverse-primary': '#A1D1B4',
+        'dark-primary': '#A1D1B4',
+        'dark-on-primary': '#063824',
+        'dark-primary-container': '#2D5A43',
+        'dark-on-primary-container': '#9FCFB2',
+        'dark-secondary': '#FFB691',
+        'dark-on-secondary': '#542101',
+        'dark-secondary-container': '#713714',
+        'dark-on-secondary-container': '#F4A277',
+        'dark-tertiary': '#FAB5B6',
+        'dark-on-tertiary': '#4F2325',
+        'dark-tertiary-container': '#764345',
+        'dark-on-tertiary-container': '#F8B3B5',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121412',
+        'dark-on-background': '#E3E2DF',
+        'dark-surface': '#121412',
+        'dark-surface-dim': '#121412',
+        'dark-surface-bright': '#383937',
+        'dark-surface-container-lowest': '#0D0F0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#292A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E3E2DF',
+        'dark-surface-variant': '#414943',
+        'dark-on-surface-variant': '#C0C9C1',
+        'dark-outline': '#8B938C',
+        'dark-outline-variant': '#414943',
+        'dark-inverse-surface': '#E3E2DF',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#3A674F',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Domine"', 'sans-serif'],
+        'headline': ['"Domine"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Outfit"', 'sans-serif'],
+        'label': ['"Outfit"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Domine:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary text-light-on-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">eco</span>
+        </span>
+        <div>
+          <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Anchor</p>
+          <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">SUN · DEC 27</p>
+        </div>
+      </div>
+      <span id="mode-badge" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm border border-light-outline-variant" data-design-text-token="label-sm">
+        Standard day
+      </span>
+    </header>
+
+    <main class="flex flex-col gap-gutter-xl">
+
+      <!-- 1. "I am becoming someone who..." Identity Anchor -->
+      <section aria-labelledby="identity-heading" class="bg-light-surface-variant border-[1.5px] border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h1 id="identity-heading" class="font-label text-label-sm text-light-primary uppercase tracking-wider" data-design-text-token="label-sm">I am becoming someone who</h1>
+          <button id="edit-identity-btn" type="button" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded px-gutter-xs">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+            <span data-design-text-token="label-sm">Edit</span>
+          </button>
+        </div>
+        <p id="identity-display" class="font-headline text-display-lg-mobile text-light-on-surface text-balance" data-design-text-token="display-lg-mobile">
+          chooses progress over perfection, even on low-energy days.
+        </p>
+        <form id="identity-form" class="flex flex-col gap-gutter-sm" hidden>
+          <input id="identity-input" type="text" value="chooses progress over perfection, even on low-energy days." class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          <div class="flex items-center justify-end gap-gutter-sm">
+            <button id="cancel-identity-btn" type="button" class="px-gutter-md py-gutter-xs rounded font-label text-label-sm text-light-on-surface-variant border border-light-outline-variant bg-light-surface-container-lowest">
+              <span data-design-text-token="label-sm">Cancel</span>
+            </button>
+            <button type="submit" class="px-gutter-md py-gutter-xs rounded font-label text-label-sm bg-light-primary text-light-on-primary">
+              <span data-design-text-token="label-sm">Save</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 2. Daily Habits Portion -->
+      <section aria-labelledby="daily-habits-heading">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="w-full bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 id="daily-habits-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Daily habits</h2>
+              <p id="daily-subtitle" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Today&#39;s steady anchors</p>
+            </div>
+            <span id="daily-count-pill" class="font-mono text-mono-md text-light-primary bg-light-surface-variant px-gutter-md py-gutter-xs rounded-full tabular-nums" data-design-text-token="mono-md">
+              2 / 4
+            </span>
+          </header>
+
+          <div id="daily-habits-list" class="flex flex-col gap-gutter-md" role="group" aria-label="Daily habits checklist">
+            <!-- Rendered by JS -->
+          </div>
+        </article>
+      </section>
+
+      <!-- 3. Hard Day Reminder Portion -->
+      <section aria-labelledby="hard-day-heading">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full bg-light-surface-container-low border-[1.5px] border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-start gap-gutter-md">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-secondary-container text-light-on-secondary-container shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">spa</span>
+            </span>
+            <div>
+              <h2 id="hard-day-heading" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Hard day reminder</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Minimum viable day floor</p>
+            </div>
+          </header>
+          <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
+            On drained or overwhelming days, do the 10-minute version: 10 min focus + early sleep. Protecting the rhythm matters more than a perfect score.
+          </p>
+          <footer>
+            <button id="hard-day-toggle-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-secondary text-light-on-secondary font-label text-label-lg border border-light-secondary transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary focus-visible:ring-offset-2">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield_with_heart</span>
+              <span id="hard-day-btn-label" data-design-text-token="label-lg">Switch to hard day floor</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- 4. Habit Tracker with Days & Number of Habits + Add Habit -->
+      <section aria-labelledby="tracker-heading">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="w-full bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 id="tracker-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Habit tracker</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                <span id="total-habits-count" class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">4</span> habits tracked this week
+              </p>
+            </div>
+            <!-- COMPONENT: button-with-icon -->
+            <button id="open-add-habit-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-primary font-label text-label-lg border-[1.5px] border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg">Add habit</span>
+            </button>
+          </header>
+
+          <!-- 7-Day Grid -->
+          <div class="w-full overflow-x-auto">
+            <div class="min-w-[310px] flex flex-col gap-gutter-sm">
+              <!-- Day Headers -->
+              <div class="grid grid-cols-[1fr_repeat(7,26px)] items-center gap-gutter-xs pb-gutter-xs border-b border-light-outline-variant">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Habit</span>
+                <span class="font-mono text-mono-sm text-center text-light-on-surface-variant" data-design-text-token="mono-sm">M</span>
+                <span class="font-mono text-mono-sm text-center text-light-on-surface-variant" data-design-text-token="mono-sm">T</span>
+                <span class="font-mono text-mono-sm text-center text-light-on-surface-variant" data-design-text-token="mono-sm">W</span>
+                <span class="font-mono text-mono-sm text-center text-light-on-surface-variant" data-design-text-token="mono-sm">T</span>
+                <span class="font-mono text-mono-sm text-center text-light-on-surface-variant" data-design-text-token="mono-sm">F</span>
+                <span class="font-mono text-mono-sm text-center text-light-on-surface-variant" data-design-text-token="mono-sm">S</span>
+                <span class="font-mono text-mono-sm text-center text-light-primary bg-light-surface-variant rounded-sm py-0.5" data-design-text-token="mono-sm">S</span>
+              </div>
+
+              <!-- Matrix Rows -->
+              <div id="tracker-matrix-rows" class="flex flex-col gap-gutter-sm">
+                <!-- Rendered by JS -->
+              </div>
+
+              <!-- Daily Habit Count Row -->
+              <div id="tracker-daily-totals" class="grid grid-cols-[1fr_repeat(7,26px)] items-center gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+                <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Done / day</span>
+                <!-- Totals rendered by JS -->
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 5. My Habit Cues Portion -->
+      <section aria-labelledby="cues-heading">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="w-full bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 id="cues-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">My habit cues</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Existing anchors that trigger action</p>
+            </div>
+            <span class="material-symbols-outlined text-[22px] text-light-secondary" aria-hidden="true">bolt</span>
+          </header>
+
+          <ul id="cues-list" class="flex flex-col gap-gutter-sm">
+            <!-- Rendered by JS -->
+          </ul>
+        </article>
+      </section>
+
+      <!-- 6. Overall Progress Portion -->
+      <section aria-labelledby="progress-heading">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="w-full bg-light-surface-container-low border-[1.5px] border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 id="progress-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Overall progress</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">7-day consistency overview</p>
+            </div>
+            <span id="overall-percent" class="font-mono text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">79%</span>
+          </header>
+
+          <!-- Progress Bar -->
+          <div class="w-full h-3 rounded-full bg-light-surface-container-high overflow-hidden border border-light-outline-variant">
+            <div id="overall-progress-bar" class="h-full bg-light-primary rounded-full transition-colors duration-state-change" style="width: 79%;"></div>
+          </div>
+
+          <!-- Key Stats Grid -->
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <div class="bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Weekly check-offs</span>
+              <span id="weekly-checkoffs" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">22 / 28</span>
+            </div>
+            <div class="bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Active days</span>
+              <span id="active-days-stat" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">7 / 7 days</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Add Habit Modal -->
+  <div id="add-habit-modal" class="fixed inset-0 z-50 bg-light-on-surface/40 flex items-end sm:items-center justify-center p-gutter-lg" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="w-full max-w-md bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <h3 id="modal-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Add new habit</h3>
+        <!-- COMPONENT: button-icon -->
+        <button id="close-modal-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface border-[1.5px] border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <form id="add-habit-form" class="flex flex-col gap-gutter-md">
+        <!-- COMPONENT: input-field-text -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+          <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Habit name</span>
+          <input id="new-habit-name" type="text" required placeholder="e.g. Read 15 pages before sleep" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs w-full">
+          <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Hard day version (optional)</span>
+          <input id="new-habit-hard" type="text" placeholder="e.g. Read 1 page" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+        </label>
+
+        <!-- COMPONENT: input-field-icon -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+          <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Habit cue (optional)</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">bolt</span>
+            <input id="new-habit-cue" type="text" placeholder="e.g. After brushing teeth" class="w-full pl-9 pr-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </div>
+        </label>
+
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+          <button id="cancel-modal-btn" type="button" class="px-gutter-md py-gutter-sm rounded font-label text-label-lg text-light-on-surface-variant border-[1.5px] border-light-outline-variant bg-light-surface-container-lowest">
+            <span data-design-text-token="label-lg">Cancel</span>
+          </button>
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg border border-light-primary transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span data-design-text-token="label-lg">Save habit</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const habits = [
+        {
+          id: 'h1',
+          name: '90 min focus block',
+          hardDay: '10 min focus sprint',
+          cue: 'Coffee poured',
+          days: [true, true, false, true, true, true, true]
+        },
+        {
+          id: 'h2',
+          name: 'Cook one whole meal',
+          hardDay: 'Simple warm meal or fruit',
+          cue: 'Kettle boils at 6 PM',
+          days: [true, true, true, true, false, true, true]
+        },
+        {
+          id: 'h3',
+          name: '10k steps walk',
+          hardDay: '5 min outdoor fresh air',
+          cue: 'Lunch finished',
+          days: [true, false, true, true, true, true, false]
+        },
+        {
+          id: 'h4',
+          name: 'Lights out by 10:30',
+          hardDay: 'Screens off by 11:00',
+          cue: '10 PM alarm',
+          days: [false, true, true, true, true, false, false]
+        }
+      ];
+
+      let isHardDay = false;
+      const todayIdx = 6; // Sunday
+
+      const dailyListEl = document.getElementById('daily-habits-list');
+      const dailyCountEl = document.getElementById('daily-count-pill');
+      const dailySubtitleEl = document.getElementById('daily-subtitle');
+      const modeBadgeEl = document.getElementById('mode-badge');
+      const hardDayBtn = document.getElementById('hard-day-toggle-btn');
+      const hardDayBtnLabel = document.getElementById('hard-day-btn-label');
+
+      const totalHabitsCountEl = document.getElementById('total-habits-count');
+      const matrixRowsEl = document.getElementById('tracker-matrix-rows');
+      const dailyTotalsEl = document.getElementById('tracker-daily-totals');
+      const cuesListEl = document.getElementById('cues-list');
+
+      const overallPercentEl = document.getElementById('overall-percent');
+      const overallProgressBarEl = document.getElementById('overall-progress-bar');
+      const weeklyCheckoffsEl = document.getElementById('weekly-checkoffs');
+      const activeDaysStatEl = document.getElementById('active-days-stat');
+
+      const editIdentityBtn = document.getElementById('edit-identity-btn');
+      const identityDisplay = document.getElementById('identity-display');
+      const identityForm = document.getElementById('identity-form');
+      const identityInput = document.getElementById('identity-input');
+      const cancelIdentityBtn = document.getElementById('cancel-identity-btn');
+
+      const modalEl = document.getElementById('add-habit-modal');
+      const openModalBtn = document.getElementById('open-add-habit-btn');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+      const cancelModalBtn = document.getElementById('cancel-modal-btn');
+      const addHabitForm = document.getElementById('add-habit-form');
+
+      function renderAll() {
+        renderDailyHabits();
+        renderTrackerMatrix();
+        renderCues();
+        renderProgress();
+      }
+
+      function renderDailyHabits() {
+        dailyListEl.innerHTML = '';
+        let completedToday = 0;
+
+        habits.forEach((habit) => {
+          const checked = habit.days[todayIdx];
+          if (checked) completedToday += 1;
+
+          const labelText = isHardDay ? habit.hardDay : habit.name;
+          const row = document.createElement('label');
+          row.setAttribute('data-component-id', checked ? 'checkbox-checked' : 'checkbox-standard');
+          row.setAttribute('data-component-type', 'checkbox');
+          row.setAttribute('data-component-variant', checked ? 'checked' : 'standard');
+          row.className = 'flex items-center justify-between gap-gutter-md p-gutter-md rounded border-[1.5px] cursor-pointer transition-colors duration-state-change ease-state-change ' +
+            (checked
+              ? 'bg-light-surface-container-low border-light-primary/40'
+              : 'bg-light-surface-container-lowest border-light-outline-variant hover:border-light-primary');
+
+          const left = document.createElement('span');
+          left.className = 'flex items-center gap-gutter-md min-w-0';
+
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.checked = checked;
+          checkbox.className = 'w-5 h-5 rounded border-[1.5px] border-light-outline text-light-primary focus:ring-2 focus:ring-light-primary focus:ring-offset-1 bg-light-surface-container-lowest shrink-0';
+          checkbox.addEventListener('change', () => {
+            habit.days[todayIdx] = checkbox.checked;
+            renderAll();
+          });
+
+          const textSpan = document.createElement('span');
+          textSpan.setAttribute('data-design-text-token', 'body-md');
+          textSpan.className = 'font-body text-body-md ' + (checked ? 'text-light-on-surface-variant line-through' : 'text-light-on-surface');
+          textSpan.textContent = labelText;
+
+          left.appendChild(checkbox);
+          left.appendChild(textSpan);
+          row.appendChild(left);
+
+          if (isHardDay) {
+            const tag = document.createElement('span');
+            tag.className = 'font-label text-label-sm text-light-secondary bg-light-secondary-container/40 px-gutter-sm py-0.5 rounded-full shrink-0';
+            tag.textContent = 'Floor';
+            row.appendChild(tag);
+          }
+
+          dailyListEl.appendChild(row);
+        });
+
+        dailyCountEl.textContent = `${completedToday} / ${habits.length}`;
+        dailySubtitleEl.textContent = isHardDay ? 'Hard day floor active' : "Today's steady anchors";
+        modeBadgeEl.textContent = isHardDay ? 'Hard day floor' : 'Standard day';
+        modeBadgeEl.className = isHardDay
+          ? 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm border border-light-secondary'
+          : 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm border border-light-outline-variant';
+        hardDayBtnLabel.textContent = isHardDay ? 'Return to standard habits' : 'Switch to hard day floor';
+      }
+
+      function renderTrackerMatrix() {
+        totalHabitsCountEl.textContent = String(habits.length);
+        matrixRowsEl.innerHTML = '';
+
+        habits.forEach((habit) => {
+          const row = document.createElement('div');
+          row.className = 'grid grid-cols-[1fr_repeat(7,26px)] items-center gap-gutter-xs';
+
+          const nameEl = document.createElement('span');
+          nameEl.className = 'font-body text-body-sm text-light-on-surface truncate pr-gutter-xs';
+          nameEl.setAttribute('data-design-text-token', 'body-sm');
+          nameEl.textContent = habit.name;
+          row.appendChild(nameEl);
+
+          habit.days.forEach((done, dayIndex) => {
+            const cellBtn = document.createElement('button');
+            cellBtn.type = 'button';
+            cellBtn.setAttribute('aria-label', `${habit.name} day ${dayIndex + 1} ${done ? 'completed' : 'incomplete'}`);
+            cellBtn.className = 'w-6 h-6 mx-auto rounded-sm border-[1.5px] flex items-center justify-center transition-colors duration-state-change ' +
+              (done
+                ? 'bg-light-primary border-light-primary text-light-on-primary'
+                : 'bg-light-surface-container-low border-light-outline-variant text-transparent hover:border-light-primary');
+            cellBtn.innerHTML = '<span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span>';
+            cellBtn.addEventListener('click', () => {
+              habit.days[dayIndex] = !habit.days[dayIndex];
+              renderAll();
+            });
+            row.appendChild(cellBtn);
+          });
+
+          matrixRowsEl.appendChild(row);
+        });
+
+        // Remove old total cells (keep first label span)
+        while (dailyTotalsEl.children.length > 1) {
+          dailyTotalsEl.removeChild(dailyTotalsEl.lastChild);
+        }
+
+        for (let d = 0; d < 7; d++) {
+          const count = habits.reduce((sum, h) => sum + (h.days[d] ? 1 : 0), 0);
+          const cell = document.createElement('span');
+          cell.className = 'font-mono text-mono-sm text-center tabular-nums ' + (d === todayIdx ? 'text-light-primary' : 'text-light-on-surface-variant');
+          cell.setAttribute('data-design-text-token', 'mono-sm');
+          cell.textContent = String(count);
+          dailyTotalsEl.appendChild(cell);
+        }
+      }
+
+      function renderCues() {
+        cuesListEl.innerHTML = '';
+        habits.forEach((habit) => {
+          if (!habit.cue) return;
+          const li = document.createElement('li');
+          li.className = 'flex items-center justify-between gap-gutter-sm p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant';
+
+          const cuePart = document.createElement('span');
+          cuePart.className = 'font-label text-label-sm text-light-secondary';
+          cuePart.setAttribute('data-design-text-token', 'label-sm');
+          cuePart.textContent = habit.cue;
+
+          const arrow = document.createElement('span');
+          arrow.className = 'material-symbols-outlined text-[16px] text-light-on-surface-variant shrink-0';
+          arrow.setAttribute('aria-hidden', 'true');
+          arrow.textContent = 'arrow_forward';
+
+          const habitPart = document.createElement('span');
+          habitPart.className = 'font-body text-body-sm text-light-on-surface text-right';
+          habitPart.setAttribute('data-design-text-token', 'body-sm');
+          habitPart.textContent = habit.name;
+
+          li.appendChild(cuePart);
+          li.appendChild(arrow);
+          li.appendChild(habitPart);
+          cuesListEl.appendChild(li);
+        });
+      }
+
+      function renderProgress() {
+        const totalPossible = habits.length * 7;
+        const totalDone = habits.reduce((sum, h) => sum + h.days.filter(Boolean).length, 0);
+        const pct = totalPossible > 0 ? Math.round((totalDone / totalPossible) * 100) : 0;
+
+        let activeDays = 0;
+        for (let d = 0; d < 7; d++) {
+          if (habits.some((h) => h.days[d])) activeDays += 1;
+        }
+
+        overallPercentEl.textContent = `${pct}%`;
+        overallProgressBarEl.style.width = `${pct}%`;
+        weeklyCheckoffsEl.textContent = `${totalDone} / ${totalPossible}`;
+        activeDaysStatEl.textContent = `${activeDays} / 7 days`;
+      }
+
+      hardDayBtn.addEventListener('click', () => {
+        isHardDay = !isHardDay;
+        renderDailyHabits();
+      });
+
+      editIdentityBtn.addEventListener('click', () => {
+        identityDisplay.hidden = true;
+        identityForm.hidden = false;
+        identityInput.focus();
+      });
+
+      cancelIdentityBtn.addEventListener('click', () => {
+        identityForm.hidden = true;
+        identityDisplay.hidden = false;
+      });
+
+      identityForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = identityInput.value.trim();
+        if (val) {
+          identityDisplay.textContent = val;
+        }
+        identityForm.hidden = true;
+        identityDisplay.hidden = false;
+      });
+
+      function openModal() {
+        modalEl.hidden = false;
+        document.getElementById('new-habit-name').focus();
+      }
+
+      function closeModal() {
+        modalEl.hidden = true;
+        addHabitForm.reset();
+      }
+
+      openModalBtn.addEventListener('click', openModal);
+      closeModalBtn.addEventListener('click', closeModal);
+      cancelModalBtn.addEventListener('click', closeModal);
+
+      addHabitForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('new-habit-name').value.trim();
+        if (!name) return;
+        const hardDay = document.getElementById('new-habit-hard').value.trim() || `2 min: ${name}`;
+        const cue = document.getElementById('new-habit-cue').value.trim();
+
+        habits.push({
+          id: 'h' + (habits.length + 1),
+          name,
+          hardDay,
+          cue,
+          days: [false, false, false, false, false, false, false]
+        });
+
+        closeModal();
+        renderAll();
+      });
+
+      renderAll();
+    })();
+  </script>
+
+
+</body></html>

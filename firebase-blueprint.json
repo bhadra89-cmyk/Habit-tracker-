@@ -1,0 +1,193 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private user settings and identity anchor statement for the 12-month habit tracker.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Authenticated user UID matching the document ID."
+        },
+        "identityStatement": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "description": "Editable identity anchor phrase displayed at the top of the workspace."
+        },
+        "hardDayReminder": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400,
+          "description": "Personal reminder copy shown in the hard day floor card."
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark"],
+          "description": "Preferred visual theme."
+        },
+        "selectedYear": {
+          "type": "number",
+          "description": "Active 12-month tracking year (2020-2100)."
+        },
+        "seededDemo": {
+          "type": "boolean",
+          "description": "Sentinel flag preventing repeated starter habit creation."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "identityStatement",
+        "hardDayReminder",
+        "theme",
+        "selectedYear",
+        "seededDemo",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Habit": {
+      "title": "Habit",
+      "description": "A single editable daily habit definition with cue and hard-day fallback version.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner UID."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Primary habit name."
+        },
+        "hardDayVersion": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Minimum viable version of the habit for hard days."
+        },
+        "cue": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Existing routine or trigger that cues the habit."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["focus", "health", "rest", "growth", "mind", "other"],
+          "description": "Habit category used for grouping and charts."
+        },
+        "targetPerWeek": {
+          "type": "number",
+          "description": "Weekly completion target from 1 to 7 days."
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Display ordering index (0-999)."
+        },
+        "archived": {
+          "type": "boolean",
+          "description": "Whether the habit is archived from daily active tracking."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "hardDayVersion",
+        "cue",
+        "category",
+        "targetPerWeek",
+        "sortOrder",
+        "archived",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MonthLog": {
+      "title": "Month Log",
+      "description": "Compact monthly completion log storing all habit check-offs and hard-day flags for one calendar month.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner UID."
+        },
+        "monthKey": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])$",
+          "description": "Calendar month key in YYYY-MM format."
+        },
+        "completions": {
+          "type": "object",
+          "description": "Map of '<habitId>__<DD>' keys to boolean true for completed check-offs (max 1200 keys)."
+        },
+        "hardDays": {
+          "type": "object",
+          "description": "Map of 'DD' day keys (01-31) to boolean true when hard-day floor mode was active (max 31 keys)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "monthKey",
+        "completions",
+        "hardDays",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only profile settings and identity anchor statement."
+    },
+    "/users/{userId}/habits/{habitId}": {
+      "schema": { "$ref": "#/entities/Habit" },
+      "description": "Editable habits belonging to the user."
+    },
+    "/users/{userId}/monthLogs/{monthKey}": {
+      "schema": { "$ref": "#/entities/MonthLog" },
+      "description": "One compact document per calendar month (YYYY-MM) storing check-offs and hard-day flags for fast 12-month analytics."
+    }
+  }
+}
